@@ -1,5 +1,7 @@
 const express = require('express');
 const cors = require('cors');
+const fs = require('fs');
+const path = require('path');
 require('dotenv').config();
 
 const app = express();
@@ -35,7 +37,24 @@ app.use('/api/cart', require('./routes/cartRoutes'));
 app.use('/api/orders', require('./routes/orderRoutes'));
 app.use('/api/categories', require('./routes/categoryRoutes'));
 
-// Root route (helpful API index)
+// Optionally serve frontend static files when requested
+// Set `SERVE_FRONTEND=true` in backend/.env to serve the frontend folder
+const serveFrontend = (process.env.SERVE_FRONTEND || 'false').toLowerCase() === 'true';
+if (serveFrontend) {
+  const frontendDir = path.join(__dirname, '..', 'frontend');
+  if (fs.existsSync(frontendDir)) {
+    app.use(express.static(frontendDir));
+    // For any non-API route, serve index.html (SPA fallback)
+    app.get(/^(?!\/api).*/, (req, res) => {
+      res.sendFile(path.join(frontendDir, 'index.html'));
+    });
+  } else {
+    console.warn('SERVE_FRONTEND is true but frontend directory not found at', frontendDir);
+    // Fallback to API index below
+  }
+}
+
+// Root route (helpful API index) — only used when not serving the frontend
 app.get('/', (req, res) => {
   res.json({
     message: 'API root — available endpoints listed',
