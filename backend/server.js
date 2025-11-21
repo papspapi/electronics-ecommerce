@@ -25,6 +25,21 @@ app.use('/api/cart', require('./routes/cartRoutes'));
 app.use('/api/orders', require('./routes/orderRoutes'));
 app.use('/api/categories', require('./routes/categoryRoutes'));
 
+// Root route (helpful API index)
+app.get('/', (req, res) => {
+  res.json({
+    message: 'API root — available endpoints listed',
+    endpoints: {
+      test: '/api/test',
+      auth: '/api/auth',
+      products: '/api/products',
+      categories: '/api/categories',
+      cart: '/api/cart',
+      orders: '/api/orders'
+    }
+  });
+});
+
 // Test route
 app.get('/api/test', (req, res) => {
   res.json({ message: 'API is working!' });
