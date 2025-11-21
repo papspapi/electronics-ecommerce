@@ -6,6 +6,8 @@
   "scripts": {
     "start": "npm --prefix backend start",
     "dev": "npm --prefix backend run dev",
-    "install-backend": "npm --prefix backend install"
+    "install-backend": "npm --prefix backend install",
+    "serve-frontend": "npx serve -l 5500 frontend",
+    "dev:all": "npx concurrently \"npm --prefix backend run dev\" \"npx serve -l 5500 frontend\""
   }
 }
