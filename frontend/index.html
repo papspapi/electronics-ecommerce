@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Electronics E-commerce - Frontend</title>
+    <!-- Tailwind via CDN (good for prototyping) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 text-gray-900">
+    <header class="bg-white shadow">
+      <div class="max-w-5xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl font-bold">Electronics E-commerce</h1>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-4">
+      <section class="mb-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-semibold">Products</h2>
+          <div id="status" class="text-sm text-gray-600"></div>
+        </div>
+      </section>
+
+      <section>
+        <div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+    </main>
+
+    <footer class="max-w-5xl mx-auto p-4 text-sm text-gray-600">
+      <div>Simple frontend prototype — uses Tailwind CDN and fetches from the API.</div>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
