@@ -5,8 +5,18 @@ require('dotenv').config();
 const app = express();
 
 // Middleware
+// Configure CORS to allow the frontend origin(s). You can set either
+// - `FRONTEND_URL` (single origin) or
+// - `FRONTEND_URLS` (comma-separated origins)
+const rawFrontend = process.env.FRONTEND_URLS || process.env.FRONTEND_URL || 'http://localhost:5500';
+const allowedOrigins = rawFrontend.split(',').map(u => u.trim()).filter(Boolean);
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5500',
+  origin: (origin, callback) => {
+    // allow non-browser requests (no origin) and same-origin
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('CORS policy: Origin not allowed'));
+  },
   credentials: true
 }));
 app.use(express.json());
