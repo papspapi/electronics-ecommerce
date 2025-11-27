@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - ElectroShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>ElectroShop</h2>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <div class="user-menu" id="userMenu"></div>
+                <a href="cart.html" class="cart-link">
+                    Cart <span id="cartCount" class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="profile-page">
+            <h2>My Profile</h2>
+
+            <div class="profile-container">
+                <div class="profile-info">
+                    <h3>Personal Information</h3>
+                    <div class="info-row">
+                        <span class="label">Name:</span>
+                        <span id="userName"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Email:</span>
+                        <span id="userEmail"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Phone:</span>
+                        <span id="userPhone">Not provided</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Address:</span>
+                        <span id="userAddress">Not provided</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Role:</span>
+                        <span id="userRole"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Member Since:</span>
+                        <span id="memberSince"></span>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <h3>Quick Links</h3>
+                    <a href="orders.html" class="btn btn-secondary btn-block">My Orders</a>
+                    <a href="cart.html" class="btn btn-secondary btn-block">View Cart</a>
+                    <button onclick="auth.logout()" class="btn btn-primary btn-block">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ElectroShop. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        async function loadProfile() {
+            if (!auth.requireLogin()) return;
+
+            try {
+                showLoading();
+                const data = await api.get('/auth/profile');
+                const user = data.user;
+
+                document.getElementById('userName').textContent = user.name;
+                document.getElementById('userEmail').textContent = user.email;
+                document.getElementById('userPhone').textContent = user.phone || 'Not provided';
+                document.getElementById('userAddress').textContent = user.address || 'Not provided';
+                document.getElementById('userRole').textContent = user.role.toUpperCase();
+                document.getElementById('memberSince').textContent = formatDate(user.created_at);
+
+                hideLoading();
+            } catch (error) {
+                hideLoading();
+                showToast('Failed to load profile', 'error');
+                console.error(error);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            auth.updateUI();
+            loadProfile();
+        });
+    </script>
+</body>
+</html>

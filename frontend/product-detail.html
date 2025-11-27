@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - ElectroShop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --primary-light: #eef2ff;
+            --secondary: #7209b7;
+            --accent: #4cc9f0;
+            --success: #2ec4b6;
+            --warning: #ff9f1c;
+            --danger: #e63946;
+            --light: #f8f9fa;
+            --dark: #1b2430;
+            --dark-light: #2d3748;
+            --gray: #6c757d;
+            --gray-light: #a0aec0;
+            --light-gray: #e9ecef;
+            --border-radius: 16px;
+            --border-radius-sm: 8px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+            --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+            padding: 16px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand h2 {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.75rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-brand h2 i {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-links a:hover::before {
+            width: 70%;
+        }
+
+        .user-menu {
+            display: flex;
+            gap: 8px;
+        }
+
+        .cart-link {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 18px;
+            border-radius: 20px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .cart-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(76, 201, 240, 0.4);
+        }
+
+        /* PRODUCT DETAIL PAGE */
+        .product-detail-page {
+            padding: 40px 0 80px;
+        }
+
+        .product-detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        /* PRODUCT IMAGE SECTION */
+        .product-image-section {
+            position: relative;
+        }
+
+        .product-image-section img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+        }
+
+        .product-image-section:hover img {
+            transform: scale(1.02);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(76, 201, 240, 0.3);
+            z-index: 2;
+        }
+
+        /* PRODUCT INFO SECTION */
+        .product-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .product-header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .product-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .product-brand {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-brand i {
+            font-size: 1rem;
+        }
+
+        .product-category {
+            color: var(--gray);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--light-gray);
+            padding: 6px 12px;
+            border-radius: 20px;
+            width: fit-content;
+        }
+
+        .product-price-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .product-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--light-gray);
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .product-rating .stars {
+            color: var(--warning);
+        }
+
+        .product-rating .count {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .product-stock {
+            margin: 16px 0;
+        }
+
+        .in-stock {
+            color: var(--success);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(46, 196, 182, 0.1);
+            padding: 10px 16px;
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid var(--success);
+        }
+
+        .out-of-stock {
+            color: var(--danger);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(230, 57, 70, 0.1);
+            padding: 10px 16px;
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid var(--danger);
+        }
+
+        /* PRODUCT ACTIONS */
+        .product-actions {
+            background: var(--primary-light);
+            padding: 24px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(67, 97, 238, 0.1);
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .quantity-selector label {
+            font-weight: 600;
+            color: var(--dark);
+            min-width: 80px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--primary);
+            background: white;
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .quantity-input {
+            width: 80px;
+            height: 40px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius-sm);
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .quantity-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* PRODUCT DESCRIPTION */
+        .product-description {
+            margin-top: 24px;
+        }
+
+        .product-description h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-description h3 i {
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        .product-description p {
+            color: var(--gray);
+            line-height: 1.7;
+            font-size: 1.05rem;
+            background: var(--light);
+            padding: 20px;
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid var(--primary);
+        }
+
+        /* FEATURES SECTION */
+        .product-features {
+            margin-top: 32px;
+        }
+
+        .product-features h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-features h3 i {
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--light);
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            background: var(--primary-light);
+            transform: translateX(8px);
+        }
+
+        .feature-item i {
+            color: var(--primary);
+            font-size: 1.1rem;
+            background: white;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer p {
+            opacity: 0.8;
+        }
+
+        /* LOADING STATES */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--light-gray);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* TOAST NOTIFICATION */
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 16px 24px;
+            border-radius: var(--border-radius);
+            color: white;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            z-index: 10000;
+            transform: translateX(150%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 400px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, var(--danger), #c53030);
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, var(--success), #1a936f);
+        }
+
+        .toast i {
+            font-size: 1.2rem;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1024px) {
+            .product-detail-container {
+                gap: 40px;
+            }
+
+            .product-image-section img {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .product-detail-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 32px;
+            }
+
+            .product-image-section img {
+                height: 350px;
+            }
+
+            .product-header h1 {
+                font-size: 2rem;
+            }
+
+            .product-price {
+                font-size: 2rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .product-detail-container {
+                padding: 24px;
+            }
+
+            .product-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .product-price {
+                font-size: 1.75rem;
+            }
+
+            .quantity-selector {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .quantity-controls {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2><i class="fas fa-bolt"></i> ElectroShop</h2>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="products.html"><i class="fas fa-box"></i> Products</a>
+                <div class="user-menu" id="userMenu">
+                    <!-- User menu will be populated by auth.js -->
+                </div>
+                <a href="cart.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="product-detail-page">
+            <div class="product-detail-container">
+                <!-- Product Image -->
+                <div class="product-image-section">
+                    <div class="product-badge">Premium</div>
+                    <img id="productImage" src="" alt="Product" onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info-section">
+                    <div class="product-header">
+                        <h1 id="productName">Loading...</h1>
+                        <div class="product-meta">
+                            <div class="product-brand" id="productBrand">
+                                <i class="fas fa-copyright"></i> <span id="brandText"></span>
+                            </div>
+                            <div class="product-category" id="productCategory">
+                                <i class="fas fa-tag"></i> <span id="categoryText"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div class="product-price" id="productPrice">$0.00</div>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="count">(128 reviews)</div>
+                        </div>
+                    </div>
+
+                    <div class="product-stock" id="productStock">
+                        <div class="in-stock">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Loading stock information...</span>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="decreaseQuantity()">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" id="quantity" value="1" min="1" class="quantity-input">
+                                <button class="quantity-btn" onclick="increaseQuantity()">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button onclick="addToCartFromDetail()" class="btn btn-primary">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-heart"></i> Wishlist
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-description">
+                        <h3><i class="fas fa-align-left"></i> Description</h3>
+                        <p id="productDescription">Loading product description...</p>
+                    </div>
+
+                    <div class="product-features">
+                        <h3><i class="fas fa-star"></i> Key Features</h3>
+                        <div class="features-grid">
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>2 Year Warranty</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-shipping-fast"></i>
+                                <span>Free Shipping</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-undo"></i>
+                                <span>30-Day Returns</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-headset"></i>
+                                <span>24/7 Support</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <p>Loading product details...</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ElectroShop. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        let currentProduct = null;
+
+        // Mock utility functions for demonstration
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function formatPrice(price) {
+            return '$' + parseFloat(price).toFixed(2);
+        }
+
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            const icon = type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+            toast.innerHTML = `<i class="${icon}"></i> ${message}`;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        async function loadProductDetails() {
+            const productId = getUrlParameter('id');
+            if (!productId) {
+                window.location.href = 'products.html';
+                return;
+            }
+
+            try {
+                showLoading();
+                
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Mock product data
+                currentProduct = {
+                    id: productId,
+                    name: "Premium Wireless Headphones",
+                    brand: "AudioMax",
+                    category_name: "Audio & Headphones",
+                    price: 299.99,
+                    description: "Experience premium sound quality with our latest wireless headphones. Featuring advanced noise cancellation technology, 30-hour battery life, and premium comfort design for extended listening sessions. Perfect for music lovers and professionals alike.",
+                    image_url: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    stock_quantity: 15
+                };
+
+                // Update DOM with product data
+                document.getElementById('productName').textContent = currentProduct.name;
+                document.getElementById('brandText').textContent = currentProduct.brand;
+                document.getElementById('categoryText').textContent = currentProduct.category_name;
+                document.getElementById('productPrice').textContent = formatPrice(currentProduct.price);
+                document.getElementById('productDescription').textContent = currentProduct.description;
+                document.getElementById('productImage').src = currentProduct.image_url;
+
+                const stockEl = document.getElementById('productStock');
+                if (currentProduct.stock_quantity > 0) {
+                    stockEl.innerHTML = `<div class="in-stock"><i class="fas fa-check-circle"></i> In Stock (${currentProduct.stock_quantity} available)</div>`;
+                    document.getElementById('quantity').max = currentProduct.stock_quantity;
+                } else {
+                    stockEl.innerHTML = '<div class="out-of-stock"><i class="fas fa-times-circle"></i> Out of Stock</div>';
+                    document.querySelector('.product-actions').style.opacity = '0.6';
+                    document.querySelector('.product-actions').style.pointerEvents = 'none';
+                }
+
+                hideLoading();
+            } catch (error) {
+                hideLoading();
+                showToast('Failed to load product details', 'error');
+                console.error(error);
+            }
+        }
+
+        function increaseQuantity() {
+            const input = document.getElementById('quantity');
+            const max = parseInt(input.max) || 99;
+            if (parseInt(input.value) < max) {
+                input.value = parseInt(input.value) + 1;
+            }
+        }
+
+        function decreaseQuantity() {
+            const input = document.getElementById('quantity');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        async function addToCartFromDetail() {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const productId = currentProduct.id;
+            
+            // Simulate adding to cart
+            showToast(`Added ${quantity} ${currentProduct.name} to cart`, 'success');
+            
+            // Update cart count
+            const cartCount = document.getElementById('cartCount');
+            const currentCount = parseInt(cartCount.textContent);
+            cartCount.textContent = currentCount + quantity;
+            
+            // Visual feedback
+            const addButton = document.querySelector('.btn-primary');
+            const originalText = addButton.innerHTML;
+            addButton.innerHTML = '<i class="fas fa-check"></i> Added to Cart';
+            addButton.style.background = 'linear-gradient(135deg, var(--success), #1a936f)';
+            
+            setTimeout(() => {
+                addButton.innerHTML = originalText;
+                addButton.style.background = '';
+            }, 2000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize auth UI if available
+            if (typeof auth !== 'undefined' && auth.updateUI) {
+                auth.updateUI();
+            }
+            loadProductDetails();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<footer class="footer">
+    <div class="container footer-container">
+
+        <!-- About -->
+        <div class="footer-section">
+            <h3>ElectroShop</h3>
+            <p>Your trusted store for quality electronics, reliable service, and fast delivery.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../shop.html">Shop</a></li>
+                <li><a href="../auth/login.html">Login</a></li>
+                <li><a href="../contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="../faq.html">FAQ</a></li>
+                <li><a href="../support.html">Customer Support</a></li>
+                <li><a href="../returns.html">Returns</a></li>
+                <li><a href="../terms.html">Terms & Conditions</a></li>
+            </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer-section">
+            <h4>Stay Updated</h4>
+            <p>Subscribe for deals & product updates.</p>
+            <div class="newsletter-box">
+                <input type="email" placeholder="Email address" disabled>
+                <button disabled>Subscribe</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom strip -->
+    <div class="footer-bottom">
+        <p>&copy; 2025 ElectroShop. All rights reserved.</p>
+    </div>
+</footer>
+
+<style>
+    .footer {
+        background: #1b2430;
+        color: #e8eaf0;
+        padding: 40px 0 0;
+        margin-top: 60px;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 40px;
+        padding-bottom: 30px;
+    }
+
+    .footer-section h3 {
+        font-size: 22px;
+        margin-bottom: 12px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+
+    .footer-section h4 {
+        font-size: 17px;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: #ffffff;
+    }
+
+    .footer-section p {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #cdd2da;
+    }
+
+    .footer-section ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer-section ul li {
+        margin: 6px 0;
+    }
+
+    .footer-section ul li a {
+        color: #cdd2da;
+        text-decoration: none;
+        transition: 0.25s;
+    }
+
+    .footer-section ul li a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+
+    /* Newsletter */
+    .newsletter-box {
+        margin-top: 10px;
+        display: flex;
+        gap: 8px;
+    }
+    .newsletter-box input {
+        flex: 1;
+        padding: 10px 12px;
+        border-radius: 6px;
+        border: none;
+        outline: none;
+        background: #f1f3f5;
+    }
+    .newsletter-box button {
+        padding: 10px 14px;
+        border: none;
+        background: #394150;
+        color: #fff;
+        border-radius: 6px;
+        cursor: not-allowed;
+    }
+
+    /* Footer bottom */
+    .footer-bottom {
+        background: #151c27;
+        padding: 12px 0;
+        text-align: center;
+        margin-top: 25px;
+    }
+    .footer-bottom p {
+        margin: 0;
+        font-size: 14px;
+        color: #cdd2da;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .footer-section h3 {
+            font-size: 20px;
+        }
+        .footer-section h4 {
+            font-size: 16px;
+        }
+    }
+</style>

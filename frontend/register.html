@@ -1,0 +1,121 @@
+<!-- ========== register.html ========== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ElectroShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>ElectroShop</h2>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="auth-form-container">
+            <h2>Create an Account</h2>
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone </label>
+                    <input type="tel" id="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                      <input type="password" id="password" required minlength="6">
+                      <span id="password-icon" class="toggle-password" onclick="togglePassword('password')">👁️</span>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="password-wrapper">
+                      <input type="password" id="confirmPassword" required>
+                      <span id="confirmPassword-icon" class="toggle-password" onclick="togglePassword('confirmPassword')">👁️</span>
+                    </div>
+                  </div>
+                  
+                  
+                  <button type="submit" class="btn btn-primary">Register</button>
+                  
+                  <div id="message" class="message"></div>
+                  <p class="auth-link"></p>
+                  
+                    Already have an account? <a href="login.html">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const messageEl = document.getElementById('message');
+
+            if (password !== confirmPassword) {
+                showMessage(messageEl, 'Passwords do not match', 'error');
+                return;
+            }
+
+            try {
+                showLoading();
+                const data = await api.post('/auth/register', { name, email, phone, password });
+                
+                auth.setToken(data.token);
+                auth.setUser(data.user);
+                
+                showMessage(messageEl, 'Registration successful! Redirecting...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            } catch (error) {
+                hideLoading();
+                showMessage(messageEl, error.message || 'Registration failed', 'error');
+            }
+        });
+        function togglePassword(fieldId) {
+    const input = document.getElementById(fieldId);
+    const icon = document.getElementById(fieldId + '-icon');
+    
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = '👁️‍🗨️';
+    } else {
+        input.type = 'password';
+        icon.textContent = '👁️';
+    }
+}
+    </script>
+</body>
+</html>

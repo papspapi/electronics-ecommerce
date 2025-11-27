@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products - ElectroShop</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>ElectroShop Admin</h2>
+            </div>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="products.html">Products</a>
+                <a href="#" onclick="auth.logout()">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="admin-page">
+            <div class="page-header">
+                <h2>Manage Products</h2>
+                <a href="product-form.html" class="btn btn-primary">Add New Product</a>
+            </div>
+
+            <div class="products-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Products loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/utils.js"></script>
+    <script>
+        if (!auth.requireAdmin()) {
+            window.location.href = '../index.html';
+        }
+
+        async function loadProducts() {
+            try {
+                showLoading();
+                const data = await api.get('/products?limit=1000');
+                const tbody = document.getElementById('productsTableBody');
+                tbody.innerHTML = '';
+
+                if (data.products.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7">No products found</td></tr>';
+                } else {
+                    data.products.forEach(product => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${product.id}</td>
+                            <td><img src="${product.image_url}" alt="${product.name}" style="width: 50px; height: 50px; object-fit: cover;"></td>
+                            <td>${product.name}</td>
+                            <td>${product.category_name}</td>
+                            <td>${formatPrice(product.price)}</td>
+                            <td>${product.stock_quantity}</td>
+                            <td>
+                                <a href="product-form.html?id=${product.id}" class="btn btn-secondary btn-sm">Edit</a>
+                                <button onclick="deleteProduct(${product.id})" class="btn btn-danger btn-sm">Delete</button>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                }
+
+                hideLoading();
+            } catch (error) {
+                hideLoading();
+                showToast('Failed to load products', 'error');
+                console.error(error);
+            }
+        }
+
+        async function deleteProduct(productId) {
+            if (!confirm('Are you sure you want to delete this product?')) return;
+
+            try {
+                showLoading();
+                await api.delete(`/products/${productId}`);
+                showToast('Product deleted successfully', 'success');
+                loadProducts();
+            } catch (error) {
+                hideLoading();
+                showToast('Failed to delete product', 'error');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+        });
+    </script>
+    <script src="js/utils.js"></script>
+
+</body>
+</html>

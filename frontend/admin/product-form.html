@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Form - ElectroShop</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <h2>ElectroShop Admin</h2>
+      </div>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="#" onclick="auth.logout()">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="admin-page">
+      <h2 id="formTitle">Add New Product</h2>
+
+      <form id="productForm" class="product-form">
+        <div class="form-group">
+          <label for="name">Product Name *</label>
+          <input type="text" id="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category_id">Category *</label>
+          <select id="category_id" required>
+            <option value="">Select category</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="brand">Brand</label>
+          <input type="text" id="brand">
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price *</label>
+          <input type="number" id="price" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+          <label for="stock_quantity">Stock Quantity *</label>
+          <input type="number" id="stock_quantity" required>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Upload Image</label>
+          <input type="file" id="image" accept="image/*">
+          <img id="preview" style="width:100px;height:100px;display:none;margin-top:10px;">
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" rows="4"></textarea>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Product</button>
+          <a href="products.html" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script>
+    if (!auth.requireAdmin()) {
+      window.location.href = '../index.html';
+    }
+
+    let editMode = false;
+    let productId = null;
+
+    async function loadCategories() {
+      try {
+        const data = await api.get('/categories');
+        const select = document.getElementById('category_id');
+        data.categories.forEach(cat => {
+          const option = document.createElement('option');
+          option.value = cat.id;
+          option.textContent = cat.name;
+          select.appendChild(option);
+        });
+      } catch (error) {
+        console.error('Failed to load categories:', error);
+      }
+    }
+
+    async function loadProduct(id) {
+      try {
+        showLoading();
+        const data = await api.get(`/products/${id}`);
+        const product = data.product;
+
+        document.getElementById('name').value = product.name;
+        document.getElementById('category_id').value = product.category_id;
+        document.getElementById('brand').value = product.brand || '';
+        document.getElementById('price').value = product.price;
+        document.getElementById('stock_quantity').value = product.stock_quantity;
+        document.getElementById('description').value = product.description || '';
+
+        // Show existing image in preview
+        if (product.image_url) {
+          const preview = document.getElementById('preview');
+          preview.src = product.image_url;
+          preview.style.display = 'block';
+        }
+
+        hideLoading();
+      } catch (error) {
+        hideLoading();
+        showToast('Failed to load product', 'error');
+      }
+    }
+
+    // Preview selected image
+    document.getElementById('image').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const preview = document.getElementById('preview');
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = 'block';
+      }
+    });
+
+    document.getElementById('productForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const messageEl = document.getElementById('message');
+      let imageUrl = '';
+
+      try {
+        showLoading();
+
+        // Upload image first if selected
+        const imageFile = document.getElementById('image').files[0];
+        if (imageFile) {
+          const formData = new FormData();
+          formData.append('image', imageFile);
+
+          const uploadRes = await fetch('http://localhost:3000/api/upload', {
+            method: 'POST',
+            body: formData,
+            headers: {
+              ...(localStorage.getItem('token')
+                ? { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                : {})
+            }
+          });
+
+          if (!uploadRes.ok) {
+            const err = await uploadRes.json();
+            throw new Error(err.message || 'Image upload failed');
+          }
+
+          const uploadData = await uploadRes.json();
+          imageUrl = uploadData.imageUrl;
+        } else if (editMode) {
+          // Keep existing image if editing and no new file chosen
+          const data = await api.get(`/products/${productId}`);
+          imageUrl = data.product.image_url || '';
+        }
+
+        const productData = {
+          name: document.getElementById('name').value,
+          category_id: document.getElementById('category_id').value,
+          brand: document.getElementById('brand').value,
+          price: document.getElementById('price').value,
+          stock_quantity: document.getElementById('stock_quantity').value,
+          image_url: imageUrl,
+          description: document.getElementById('description').value
+        };
+
+        if (editMode) {
+          await api.put(`/products/${productId}`, productData);
+          showMessage(messageEl, 'Product updated successfully!', 'success');
+        } else {
+          await api.post('/products', productData);
+          showMessage(messageEl, 'Product created successfully!', 'success');
+        }
+
+        hideLoading();
+        setTimeout(() => {
+          window.location.href = 'products.html';
+        }, 1500);
+      } catch (error) {
+        hideLoading();
+        showMessage(messageEl, error.message || 'Failed to save product', 'error');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCategories();
+      const urlParams = new URLSearchParams(window.location.search);
+      productId = urlParams.get('id');
+      if (productId) {
+        editMode = true;
+        document.getElementById('formTitle').textContent = 'Edit Product';
+        loadProduct(productId);
+      }
+    });
+  </script>
+</body>
+</html>

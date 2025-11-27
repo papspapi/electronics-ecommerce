@@ -1,83 +1,989 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Electronics E-commerce - Frontend</title>
-    <!-- Tailwind via CDN (good for prototyping) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-  <body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
-    <header class="bg-white shadow">
-      <div class="max-w-6xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        <div class="flex items-center space-x-4">
-          <h1 class="text-2xl font-bold">ElectroShop</h1>
-          <span class="text-sm text-gray-500">Prototype</span>
-        </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroShop - Premium Electronics Store</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3a56d4;
+      --primary-light: #eef2ff;
+      --secondary: #7209b7;
+      --accent: #4cc9f0;
+      --accent-dark: #38b2e6;
+      --success: #2ec4b6;
+      --warning: #ff9f1c;
+      --danger: #e63946;
+      --light: #f8f9fa;
+      --dark: #1b2430;
+      --dark-light: #2d3748;
+      --gray: #6c757d;
+      --gray-light: #a0aec0;
+      --light-gray: #e9ecef;
+      --border-radius: 16px;
+      --border-radius-sm: 8px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-        <div class="flex items-center space-x-4">
-          <div class="hidden sm:block">
-            <input id="search" type="search" placeholder="Search products..." class="px-3 py-2 border rounded-md w-72 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-          <div class="flex items-center space-x-2">
-            <select id="categorySelect" class="px-3 py-2 border rounded-md bg-white text-sm">
-              <option value="">All categories</option>
-            </select>
-            <select id="sortSelect" class="px-3 py-2 border rounded-md bg-white text-sm">
-              <option value="newest">Newest</option>
-              <option value="price_asc">Price: Low → High</option>
-              <option value="price_desc">Price: High → Low</option>
-            </select>
-          </div>
+    body {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      color: var(--dark);
+      line-height: 1.6;
+      font-weight: 400;
+      min-height: 100vh;
+    }
 
-          <button id="cartBtn" class="relative inline-flex items-center px-3 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
-            Cart <span id="cartCount" class="ml-2 inline-block bg-white text-indigo-700 rounded-full px-2 py-0.5 text-xs">0</span>
-          </button>
-        </div>
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR - Premium Design */
+    .navbar {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+      padding: 16px 0;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-brand h2 {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.75rem;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-brand h2 i {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: var(--border-radius-sm);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-links a:hover::before {
+      width: 70%;
+    }
+
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(67, 97, 238, 0.15);
+    }
+
+    .nav-links a.active::before {
+      width: 70%;
+      background: var(--primary);
+    }
+
+    .user-menu {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cart-link {
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 18px;
+      border-radius: 20px;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(76, 201, 240, 0.4);
+    }
+
+    /* HERO SECTION - Premium Design */
+    .hero {
+      background: linear-gradient(135deg, rgba(67, 97, 238, 0.85) 0%, rgba(114, 9, 183, 0.8) 100%), 
+                  url('https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.75rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      font-size: 1.35rem;
+      margin: 0 auto 40px;
+      opacity: 0.9;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 36px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      font-size: 1.05rem;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: var(--transition-slow);
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--success) 100%);
+      color: white;
+      box-shadow: 0 6px 20px rgba(76, 201, 240, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(76, 201, 240, 0.5);
+    }
+
+    /* CATEGORIES SECTION - Premium Design */
+    .categories-section {
+      padding: 100px 0 60px;
+      background: white;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .categories-horizontal-wrapper {
+      overflow-x: auto;
+      padding: 10px 0 30px;
+      margin: 0 -24px;
+      scrollbar-width: thin;
+    }
+
+    .categories-horizontal-wrapper::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .categories-horizontal-wrapper::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+
+    .categories-horizontal {
+      display: flex;
+      gap: 20px;
+      padding: 0 24px;
+      min-width: max-content;
+    }
+
+    .category-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 28px;
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: var(--transition);
+      min-width: 160px;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category-tab::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary) 0%, transparent 70%);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .category-tab:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .category-tab:hover::before {
+      opacity: 0.03;
+    }
+
+    .category-tab.active {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, var(--primary-light) 0%, #f0fdf4 100%);
+    }
+
+    .category-tab.active::before {
+      opacity: 0.05;
+    }
+
+    .category-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .category-tab.active .category-icon {
+      color: var(--primary-dark);
+    }
+
+    .category-name {
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .category-count {
+      background: var(--light-gray);
+      color: var(--gray);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .category-tab.active .category-count {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* PRODUCTS SECTION - Premium Design */
+    .products-section {
+      padding: 80px 0 100px;
+      background: #f8fafc;
+    }
+
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 50px;
+    }
+
+    .products-header h2 {
+      font-size: 2.25rem;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .products-subtitle {
+      color: var(--gray);
+      font-size: 1.1rem;
+      margin-top: 8px;
+    }
+
+    .view-all-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .view-all-link:hover {
+      color: var(--primary-dark);
+      transform: translateX(4px);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-image-container {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #f1f5f9;
+      transition: var(--transition-slow);
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.05);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(76, 201, 240, 0.3);
+    }
+
+    .product-content {
+      padding: 24px;
+    }
+
+    .product-category {
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .product-description {
+      color: var(--gray);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .product-price-rating {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .product-price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--warning);
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-secondary {
+      background: var(--light-gray);
+      color: var(--dark);
+      padding: 12px 20px;
+      border-radius: var(--border-radius-sm);
+      font-weight: 500;
+      flex: 1;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: #dee2e6;
+      transform: translateY(-2px);
+    }
+
+    .btn-add-to-cart {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 12px 20px;
+      border-radius: var(--border-radius-sm);
+      font-weight: 500;
+      flex: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-add-to-cart:hover {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+    }
+
+    /* LOADING & EMPTY STATES */
+    .loading-indicator {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    .loading-spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--light-gray);
+      border-top: 3px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--gray);
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      margin-bottom: 24px;
+      color: var(--light-gray);
+    }
+
+    .empty-state h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: var(--gray-light);
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--dark);
+      color: white;
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+
+    .footer p {
+      opacity: 0.8;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar .container {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding: 80px 20px;
+      }
+
+      .hero h1 {
+        font-size: 2.75rem;
+      }
+
+      .hero p {
+        font-size: 1.15rem;
+      }
+
+      .products-header {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 20px;
+      }
+
+      .categories-horizontal {
+        gap: 16px;
+      }
+
+      .category-tab {
+        min-width: 140px;
+        padding: 20px 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+
+      .section-header h2 {
+        font-size: 2rem;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .category-tab {
+        min-width: 120px;
+        padding: 16px 20px;
+      }
+
+      .product-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="header"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <h2><i class="fas fa-bolt"></i> ElectroShop</h2>
       </div>
-    </header>
-
-    <main class="max-w-6xl mx-auto p-4 flex-1 w-full">
-      <div id="status" class="mb-4 text-sm text-gray-600"></div>
-
-      <section class="mb-6">
-        <div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      </section>
-
-      <div class="flex justify-center mt-6">
-        <button id="loadMore" class="px-4 py-2 bg-gray-200 rounded-md">Load more</button>
-      </div>
-    </main>
-
-    <footer class="bg-white border-t p-4 text-center text-sm text-gray-600">
-      Built for demo — connects to API for live data.
-    </footer>
-
-    <!-- Product Modal -->
-    <div id="productModal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center">
-      <div class="bg-white rounded-lg w-11/12 md:w-3/4 lg:w-1/2 overflow-auto max-h-[90vh] p-6">
-        <button id="modalClose" class="ml-auto mb-4 text-gray-500 hover:text-gray-900">Close</button>
-        <div id="modalContent"></div>
+      <div class="nav-links">
+        <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+        <a href="products.html"><i class="fas fa-box"></i> Products</a>
+        <div class="user-menu" id="userMenu">
+          <a href="login.html" id="loginLink"><i class="fas fa-sign-in-alt"></i> Login</a>
+          <a href="register.html" id="registerLink"><i class="fas fa-user-plus"></i> Register</a>
+          <a href="profile.html" id="profileLink" style="display: none;"><i class="fas fa-user"></i> Profile</a>
+          <a href="orders.html" id="ordersLink" style="display: none;"><i class="fas fa-clipboard-list"></i> Orders</a>
+          <a href="#" id="logoutLink" style="display: none;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+        <a href="cart.html" class="cart-link">
+          <i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="cart-badge">0</span>
+        </a>
       </div>
     </div>
+  </nav>
 
-    <!-- Cart Drawer -->
-    <aside id="cartDrawer" class="fixed right-0 top-0 h-full w-96 bg-white shadow-lg transform translate-x-full transition-transform">
-      <div class="p-4 border-b flex items-center justify-between">
-        <h3 class="text-lg font-semibold">Your Cart</h3>
-        <button id="closeCart" class="text-gray-600">Close</button>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Premium Electronics Store</h1>
+        <p>Discover the latest tech gadgets, cutting-edge devices, and unbeatable prices with exclusive premium quality</p>
+        <a href="products.html" class="btn btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
       </div>
-      <div id="cartItems" class="p-4 space-y-4 overflow-auto h-[calc(100%-128px)]"></div>
-      <div class="p-4 border-t">
-        <div class="flex items-center justify-between mb-3">
-          <span class="font-semibold">Total</span>
-          <span id="cartTotal" class="font-bold">$0.00</span>
+    </div>
+  </section>
+
+  <!-- Horizontal Categories Section -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Shop by Category</h2>
+        <p>Explore our wide range of premium electronic categories</p>
+      </div>
+      <div class="categories-horizontal-wrapper">
+        <div id="categoriesHorizontal" class="categories-horizontal">
+          <!-- Horizontal category tabs will be injected here -->
         </div>
-        <button id="checkoutBtn" class="w-full px-4 py-2 bg-indigo-600 text-white rounded-md">Checkout</button>
       </div>
-    </aside>
+    </div>
+  </section>
 
-    <script type="module" src="./src/main.js"></script>
-  </body>
+  <!-- Products Section (Dynamic Loading) -->
+  <section class="products-section">
+    <div class="container">
+      <div class="products-header">
+        <div>
+          <h2 id="productsTitle">Featured Products</h2>
+          <p class="products-subtitle">Curated selection of premium electronics</p>
+        </div>
+        <a href="products.html" class="view-all-link">
+          View All <i class="fas fa-chevron-right"></i>
+        </a>
+      </div>
+      <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+        <div class="loading-spinner"></div>
+        Loading premium products...
+      </div>
+      <div id="productsGrid" class="products-grid">
+        <!-- Products loaded dynamically -->
+      </div>
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <i class="fas fa-box-open"></i>
+        <h3>No Products Found</h3>
+        <p>We couldn't find any products in this category.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 ElectroShop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script>
+    let currentCategory = null;
+    let allCategories = [];
+
+    // Create product card element
+    function createProductCard(product) {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      
+      card.innerHTML = `
+        <div class="product-image-container">
+          <div class="product-badge">Premium</div>
+          <img src="${product.image_url || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'}" 
+               alt="${product.name}" class="product-image">
+        </div>
+        <div class="product-content">
+          <div class="product-category">${getCategoryName(product.category_id)}</div>
+          <h3 class="product-title">${product.name}</h3>
+          <p class="product-description">${product.description || 'Premium quality product with advanced features and cutting-edge technology.'}</p>
+          <div class="product-price-rating">
+            <div class="product-price">$${parseFloat(product.price).toFixed(2)}</div>
+            <div class="product-rating">
+              <i class="fas fa-star"></i>
+              <span>4.8</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="btn-secondary">Details</a>
+            <button class="btn-add-to-cart" onclick="addToCart(${product.id})">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      `;
+      
+      return card;
+    }
+
+    // Get category name by ID
+    function getCategoryName(categoryId) {
+      const category = allCategories.find(cat => cat.id === categoryId);
+      return category ? category.name : 'Electronics';
+    }
+
+    // Get category icon by name
+    function getCategoryIcon(categoryName) {
+      const icons = {
+        'Smartphones': 'mobile-alt',
+        'Laptops': 'laptop',
+        'Tablets': 'tablet-alt',
+        'Accessories': 'headphones',
+        'Audio': 'music',
+        'Wearables': 'watch',
+        'Cameras': 'camera',
+        'Gaming': 'gamepad'
+      };
+      return icons[categoryName] || 'box';
+    }
+
+    // Mock add to cart function
+    function addToCart(productId) {
+      // In a real implementation, this would update the cart count
+      const cartCount = document.getElementById('cartCount');
+      const currentCount = parseInt(cartCount.textContent);
+      cartCount.textContent = currentCount + 1;
+      
+      // Show a subtle visual feedback
+      const cartLink = document.querySelector('.cart-link');
+      cartLink.style.transform = 'scale(1.1)';
+      setTimeout(() => {
+        cartLink.style.transform = 'scale(1)';
+      }, 300);
+    }
+
+    // Load horizontal categories
+    async function loadCategories() {
+      try {
+        const data = await api.get('/categories');
+        const container = document.getElementById('categoriesHorizontal');
+
+        if (!container) {
+          console.error('Missing #categoriesHorizontal element in HTML');
+          return;
+        }
+
+        allCategories = data.categories;
+        container.innerHTML = '';
+
+        // Add "All Products" tab
+        const allTab = document.createElement('div');
+        allTab.className = 'category-tab active';
+        allTab.innerHTML = `
+          <i class="fas fa-th-large category-icon"></i>
+          <span class="category-name">All Products</span>
+          <span class="category-count">${data.categories.reduce((sum, cat) => sum + cat.product_count, 0)}</span>
+        `;
+        allTab.onclick = () => selectCategory(null, allTab);
+        container.appendChild(allTab);
+
+        // Add category tabs
+        data.categories.forEach(cat => {
+          const tab = document.createElement('div');
+          tab.className = 'category-tab';
+          tab.innerHTML = `
+            <i class="fas fa-${getCategoryIcon(cat.name)} category-icon"></i>
+            <span class="category-name">${cat.name}</span>
+            <span class="category-count">${cat.product_count}</span>
+          `;
+          tab.onclick = () => selectCategory(cat.id, tab);
+          container.appendChild(tab);
+        });
+      } catch (error) {
+        console.error('Error loading categories:', error);
+      }
+    }
+
+    // Handle category selection
+    function selectCategory(categoryId, tabElement) {
+      // Update active state
+      document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      tabElement.classList.add('active');
+
+      // Update current category
+      currentCategory = categoryId;
+
+      // Load products for selected category
+      loadProducts(categoryId);
+    }
+
+    // Load products by category
+    async function loadProducts(categoryId = null) {
+      const grid = document.getElementById('productsGrid');
+      const title = document.getElementById('productsTitle');
+      const loading = document.getElementById('loadingIndicator');
+      const emptyState = document.getElementById('emptyState');
+
+      try {
+        // Show loading state
+        loading.style.display = 'flex';
+        grid.innerHTML = '';
+        emptyState.style.display = 'none';
+
+        // Build API URL
+        let url = '/products?limit=12';
+        if (categoryId) {
+          url += `&category=${categoryId}`;
+        }
+
+        const data = await api.get(url);
+
+        // Update title
+        if (categoryId) {
+          const category = allCategories.find(c => c.id === categoryId);
+          title.textContent = category ? `${category.name}` : 'Products';
+        } else {
+          title.textContent = 'Featured Products';
+        }
+
+        // Hide loading
+        loading.style.display = 'none';
+
+        // Check if products exist
+        if (!data.products || data.products.length === 0) {
+          emptyState.style.display = 'block';
+          return;
+        }
+
+        // Render products
+        data.products.forEach(product => {
+          const card = createProductCard(product);
+          grid.appendChild(card);
+        });
+      } catch (error) {
+        console.error('Error loading products:', error);
+        loading.style.display = 'none';
+        emptyState.style.display = 'block';
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      auth.updateUI();
+      loadCategories();
+      loadProducts(); // Load all products initially
+    });
+  </script>
+</body>
 </html>

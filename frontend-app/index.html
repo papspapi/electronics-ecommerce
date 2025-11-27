@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElectroShop</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Dev helper: allow injecting a token via URL param (?token=...) to simulate login in the dev browser -->
+    <script>
+      try{
+        const url = new URL(window.location.href)
+        const token = url.searchParams.get('token')
+        if (token){
+          // persist token for client axios to pick up
+          localStorage.setItem('token', token)
+          // remove token param from URL for cleanliness
+          url.searchParams.delete('token')
+          // optional autologin flag to avoid reload loops
+          url.searchParams.delete('autologin')
+          window.history.replaceState({}, document.title, url.toString())
+          // reload so React sees the logged-in state
+          window.location.reload()
+        }
+      }catch(e){ /* ignore in production */ }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,111 @@
+<!-- Admin Top Toolbar -->
+<div class="admin-toolbar">
+    <div class="toolbar-left">
+        <button id="sidebarToggle" class="menu-btn">
+            ☰
+        </button>
+
+        <h2 class="toolbar-title">Admin Dashboard</h2>
+    </div>
+
+    <div class="toolbar-right">
+        <div class="admin-profile">
+            <img src="assets/images/admin.png" alt="Admin" class="admin-avatar">
+            <span class="admin-name">Administrator</span>
+        </div>
+
+        <a href="logout.php" class="logout-btn">Log out</a>
+    </div>
+</div>
+
+<style>
+/* Toolbar Wrapper */
+.admin-toolbar {
+    width: 100%;
+    background: #0a3d62;
+    color: #fff;
+    padding: 12px 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Left Section */
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Sidebar Toggle */
+.menu-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.menu-btn:hover {
+    color: #f1c40f;
+}
+
+/* Title */
+.toolbar-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Right Section */
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* Profile Section */
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+.admin-name {
+    font-size: 14px;
+}
+
+/* Logout Button */
+.logout-btn {
+    background: #c0392b;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: #e74c3c;
+}
+</style>
+
+<script>
+document.getElementById('sidebarToggle')?.addEventListener('click', function () {
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar) sidebar.classList.toggle('collapsed');
+});
+</script>
